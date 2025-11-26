@@ -10,11 +10,15 @@ import os
 import json
 from datetime import date
 from typing import Dict, Any, List
+from pathlib import Path
 
 import requests
 
 
 BASE_URL = "https://exemple.api/insee"  # Placeholder — à remplacer par l'endpoint réel
+DATA_DIR = Path("data/raw")
+
+INSEE_API_URL = "https://api.insee.fr/metadonnees/V1/geo/commune"
 
 
 def _save_json(obj: Any, path: str) -> None:

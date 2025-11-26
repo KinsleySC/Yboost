@@ -28,8 +28,9 @@ def main():
 
     if "dvf" in args.source:
         print("[MAIN] → Collecte DVF")
-        dvf_file = collect_dvf(args.commune)
-        print(f"[MAIN] DVF OK : {dvf_file}")
+        # Fix: reduce limit to avoid 413 error
+        dvf_result = collect_dvf(args.commune, start="2020-01-01", end="2024-12-31", limit=10)
+        print(f"[MAIN] DVF OK : {dvf_result}")
 
     if "insee" in args.source:
         print("[MAIN] → Collecte INSEE")

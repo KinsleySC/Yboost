@@ -13,7 +13,7 @@ from typing import Dict, Any
 import requests
 
 
-BASE_URL = "https://exemple.api/dvf"  # À remplacer par l'endpoint réel
+BASE_URL = "http://api.cquest.org/dvf"  # Removed hardcoded commune
 
 
 def _save_json(obj: Any, path: str) -> None:
@@ -33,7 +33,7 @@ def _guess_count(obj: Any) -> int:
     return -1
 
 
-def collect_dvf(code_commune: str, start: str, end: str, limit: int = 50, base_url: str = None, outdir: str = "data/raw") -> Dict[str, Any]:
+def collect_dvf(code_commune: str, start: str, end: str, limit: int = 10, base_url: str = None, outdir: str = "data/raw") -> Dict[str, Any]:
     url = (base_url or BASE_URL)
     params = {
         "code_commune": code_commune,
