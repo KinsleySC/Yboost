@@ -1,52 +1,54 @@
-import requests
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Collecteur DVF (exemple générique)
+- Adaptez BASE_URL et les noms de paramètres selon la documentation officielle.
+- Retourne le chemin du fichier JSON écrit et un compte approximatif d'items si possible.
+"""
+
+import os
 import json
 from datetime import date
-from pathlib import Path
+from typing import Dict, Any
 
-DATA_DIR = Path("data/raw")
+import requests
 
 
-def collect_dvf(commune: str, limit: int = 100) -> str:
-    """
-    Collecte les données DVF pour une commune et les enregistre en JSON.
-    Si l'appel API échoue (404 ou autre), génère des données simulées.
-    Retourne le chemin du fichier généré.
-    """
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+BASE_URL = "https://exemple.api/dvf"  # À remplacer par l'endpoint réel
 
-    url = (
-        "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/"
-        "demandes-de-valeurs-foncieres/records"
-    )
 
+def _save_json(obj: Any, path: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+
+
+def _guess_count(obj: Any) -> int:
+    if isinstance(obj, list):
+        return len(obj)
+    if isinstance(obj, dict):
+        for k in ("results", "records", "data", "items"):
+            v = obj.get(k)
+            if isinstance(v, list):
+                return len(v)
+    return -1
+
+
+def collect_dvf(code_commune: str, start: str, end: str, limit: int = 50, base_url: str = None, outdir: str = "data/raw") -> Dict[str, Any]:
+    url = (base_url or BASE_URL)
     params = {
-        "where": f"code_commune='{commune}'",
-        "limit": limit,
+        "code_commune": code_commune,
+        "date_mutation_start": start,
+        "date_mutation_end": end,
+        "limit": limit
     }
-
+    r = requests.get(url, params=params, timeout=20)
+    r.raise_for_status()
     try:
-        response = requests.get(url, params=params, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        print("[DVF] Données récupérées depuis l'API DVF")
-    except Exception as e:
-        # 🔴 Ici on rattrape ton 404 et on ne casse plus le pipeline
-        print(f"[DVF] Erreur lors de l'appel API ({e}), génération de données simulées.")
-        data = {
-            "commune": commune,
-            "nb_ventes": 0,
-            "message": "Données DVF simulées (API indisponible ou URL à vérifier)",
-            "source": "DVF (mock YBoost)",
-        }
+        payload = r.json()
+    except ValueError:
+        payload = {"error": "Response not JSON", "text": r.text[:500]}
 
-    filename = DATA_DIR / f"dvf_{date.today()}.json"
-    with open(filename, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    print(f"[DVF] Fichier généré : {filename}")
-    return str(filename)
-
-
-if __name__ == "__main__":
-    collect_dvf("34172")  # Test manuel
-
+    today = date.today().isoformat()
+    out_path = os.path.join(outdir, f"dvf_{code_commune}_{today}.json")
+    _save_json(payload, out_path)
+    return {"path": out_path, "count": _guess_count(payload), "status": r.status_code, "url": r.url}
