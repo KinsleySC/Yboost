@@ -91,3 +91,4 @@ def insert_insee_iter(db_path: str, rows: Iterable[Dict[str, Any]], mode: str = 
         cur.executemany(sql, list(rows))
         conn.commit()
         return cur.rowcount
+    
