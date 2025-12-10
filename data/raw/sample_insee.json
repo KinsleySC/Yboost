@@ -1,0 +1,20 @@
+[
+  {
+    "annee": 2019,
+    "value": 27800.0,
+    "zone": "34",
+    "indicateur": "REV_MED"
+  },
+  {
+    "annee": 2020,
+    "value": 28150.0,
+    "zone": "34",
+    "indicateur": "REV_MED"
+  },
+  {
+    "annee": 2021,
+    "value": 29010.0,
+    "zone": "34",
+    "indicateur": "REV_MED"
+  }
+]

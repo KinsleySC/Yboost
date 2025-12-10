@@ -1,0 +1,41 @@
+[
+  {
+    "id_mutation": "MUT-001",
+    "date_mutation": "2024-05-12",
+    "nature_mutation": "Vente",
+    "valeur_fonciere": 245000.0,
+    "code_postal": "34000",
+    "code_commune": "34172",
+    "nom_commune": "Montpellier",
+    "type_local": "Appartement",
+    "surface_reelle_bati": 62.0,
+    "nombre_pieces_principales": 3,
+    "surface_terrain": null
+  },
+  {
+    "id_mutation": "MUT-002",
+    "date_mutation": "2024-06-03",
+    "nature_mutation": "Vente",
+    "valeur_fonciere": 385000.0,
+    "code_postal": "75018",
+    "code_commune": "75056",
+    "nom_commune": "Paris",
+    "type_local": "Appartement",
+    "surface_reelle_bati": 48.0,
+    "nombre_pieces_principales": 2,
+    "surface_terrain": null
+  },
+  {
+    "id_mutation": "MUT-003",
+    "date_mutation": "2024-06-15",
+    "nature_mutation": "Vente",
+    "valeur_fonciere": 320000.0,
+    "code_postal": "69007",
+    "code_commune": "69381",
+    "nom_commune": "Lyon",
+    "type_local": "Maison",
+    "surface_reelle_bati": 80.0,
+    "nombre_pieces_principales": 4,
+    "surface_terrain": 120.0
+  }
+]
